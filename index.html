@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esther Umoh — Operations, Product & Growth</title>
+
+<!--
+  ============================================================
+  HOW TO EDIT THIS SITE — read this first
+  ============================================================
+  1. PHOTOS: search this file for [ADD PHOTO] — replace the
+     dashed placeholder box's inline style
+     background-image:none  with your image, e.g.:
+     background-image:url('your-photo.jpg')
+     (upload the image next to this file, same folder)
+
+  2. LINKS: search for [ADD LINK] — replace href="#" with your
+     real URL (Notion case study pages, LinkedIn, email, etc.)
+
+  3. To publish: this is one plain HTML file. Drag it into a
+     GitHub Pages repo (like your other portfolio builds) or
+     any static host — no build step needed.
+  ============================================================
+-->
+
+<style>
+  :root{
+    --ink:#101a24;
+    --ink-soft:#1c2b3a;
+    --paper:#f4f2ec;
+    --paper-dim:#e9e6dc;
+    --line:#3d5568;
+    --signal:#4f86c6;
+    --signal-soft:#8fb3dd;
+    --amber:#dc9a45;
+    --white:#ffffff;
+    --grid-line: rgba(255,255,255,0.06);
+    --max: 1120px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--signal);
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px, 4vw, 32px);}
+
+  a{color:inherit;text-decoration:none;}
+
+  img,.ph{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- placeholders ---------- */
+  .ph{
+    /* background:repeating-linear-gradient(135deg, rgba(0,0,0,0.04) 0 10px, transparent 10px 20px); */
+    /* border:1.5px dashed var(--line); */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    color:var(--line);
+    padding:16px;
+    min-height:120px;
+  }
+  .ph span{opacity:0.8;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(244,242,236,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--paper-dim);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;font-weight:600;
+    letter-spacing:0.05em;
+  }
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .nav-links{display:flex;gap:28px;font-size:13px;font-family:'IBM Plex Mono',monospace;}
+  .nav-links a{opacity:0.65;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:9px 16px;
+    border-radius:3px;
+  }
+  .menu-toggle{
+    display:none;
+    border:none;
+    background:transparent;
+    padding:6px;
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .menu-toggle span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:currentColor;
+    border-radius:999px;
+    margin:4px 0;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] .bar1{transform:translateY(6px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] .bar2{opacity:0;}
+  .menu-toggle[aria-expanded="true"] .bar3{transform:translateY(-6px) rotate(-45deg);}
+  .mobile-cta{display:none;}
+
+  @media(max-width:720px){
+    nav .wrap{height:auto;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:12px;}
+    .menu-toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;}
+    .nav-actions{margin-left:auto;}
+    .nav-cta{display:none;}
+    .nav-links{
+      display:none;
+      width:100%;
+      flex-basis:100%;
+      flex-direction:column;
+      gap:14px;
+      padding-top:8px;
+      border-top:1px solid var(--paper-dim);
+      margin-top:6px;
+      order:3;
+    }
+    .nav-links.is-open{display:flex;}
+    .mobile-cta{display:inline-flex;justify-content:flex-start;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:150px 0 100px;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 70% 20%, rgba(79,134,198,0.18), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr 0.9fr;gap:56px;align-items:center;}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;}}
+  @media(max-width:720px){
+    .hero{padding:126px 0 72px;}
+    .hero .wrap{gap:36px;}
+    .hero h1{margin:16px 0 18px;}
+    .hero p.lede{font-size:15px;max-width:none;}
+    .hero-ctas{flex-direction:column;align-items:flex-start;}
+    .btn{width:100%;justify-content:center;}
+  }
+  @media(max-width:560px){
+    .hero-sub{font-size:12px;}
+    .hero h1{font-size:clamp(30px,8vw,42px);}
+  }
+
+  .hero h1{
+    font-size:clamp(34px,4.6vw,58px);
+    line-height:1.08;
+    margin:20px 0 22px;
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--signal-soft);
+  }
+  .hero-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    letter-spacing:0.04em;
+    color:var(--signal-soft);
+    margin-bottom:22px;
+  }
+  .hero p.lede{
+    font-size:16.5px;
+    max-width:480px;
+    color:rgba(244,242,236,0.75);
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:13px 22px;
+    border-radius:3px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s, background .2s;
+  }
+  .btn-primary{background:var(--signal);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--signal-soft);}
+  .btn-ghost{border:1px solid rgba(244,242,236,0.3);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* signature diagram: chaos -> system */
+  .diagram-box{
+    aspect-ratio:1/1;
+    border:1px solid rgba(244,242,236,0.15);
+    border-radius:6px;
+    position:relative;
+    background:rgba(255,255,255,0.02);
+  }
+  .diagram-box svg{width:100%;height:100%;}
+  .diagram-cap{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:rgba(244,242,236,0.4);
+    text-align:center;
+    margin-top:10px;
+    letter-spacing:0.08em;
+  }
+
+  .node{fill:var(--paper);opacity:0;transform-origin:center;}
+  .edge{stroke:var(--signal-soft);stroke-width:1.4;opacity:0;stroke-dasharray:4 100;}
+  .chaos-dot{fill:rgba(244,242,236,0.45);}
+
+  /* ---------- SECTION shells ---------- */
+  section{padding:96px 0;}
+  .section-head{margin-bottom:48px;max-width:640px;}
+  .section-head h2{font-size:clamp(26px,3vw,36px);margin-top:14px;}
+  @media(max-width:720px){
+    section{padding:72px 0;}
+    .section-head{margin-bottom:32px;}
+    .section-head h2{font-size:clamp(22px,5vw,30px);}
+  }
+
+  .band-dark{background:var(--ink);color:var(--paper);}
+  .band-dark .eyebrow{color:var(--signal-soft);}
+  .band-dark .eyebrow::before{background:var(--signal-soft);}
+
+  /* ---------- STATS ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(280px,0.85fr);
+    gap:clamp(24px,3vw,40px);
+    align-items:start;
+    margin-top:24px;
+  }
+  .contact-list{display:flex;flex-direction:column;gap:16px;}
+  .contact-item{
+    background:var(--white);
+    border:1px solid var(--paper-dim);
+    border-radius:6px;
+    padding:14px 16px;
+    font-size:14.5px;
+    display:flex;gap:10px;align-items:center;
+  }
+  .contact-list .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:6px;
+    padding:22px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat::before{
+    content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--amber);
+  }
+  .stat b{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    display:block;
+    color:var(--amber);
+  }
+  .stat span{font-size:12.5px;color:rgba(244,242,236,0.7);}
+  .headshot-frame{
+    aspect-ratio:4/5;
+    border-radius:6px;
+    overflow:hidden;
+    padding:0;
+    min-height:auto;
+    justify-self:end;
+    width:min(100%, 360px);
+    margin-left:auto;
+    background:var(--white);
+    border:1px solid var(--paper-dim);
+  }
+  .headshot-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  @media(max-width:860px){
+    .contact-grid{grid-template-columns:1fr;}
+    .headshot-frame{justify-self:center;margin-left:0;width:100%;max-width:360px;}
+  }
+  @media(max-width:560px){
+    .contact-list{gap:10px;}
+    .contact-item{padding:12px 14px;font-size:14px;}
+    .contact-list .stat-grid{grid-template-columns:1fr;gap:12px;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.8fr;gap:56px;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{margin-bottom:16px;color:var(--ink-soft);font-size:15.5px;max-width:56ch;}
+  .callout{
+    background:var(--white);
+    border-left:3px solid var(--signal);
+    padding:22px 24px;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-soft);
+    border-radius:0 6px 6px 0;
+    margin-top:6px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--paper-dim);border:1px solid var(--paper-dim);border-radius:8px;overflow:hidden;}
+  @media(max-width:720px){.services{grid-template-columns:1fr;}}
+  .service{background:var(--white);padding:32px;}
+  @media(max-width:560px){.service{padding:22px;}}
+  .service .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--signal);margin-bottom:14px;display:block;
+  }
+  .service h3{font-size:19px;margin-bottom:12px;}
+  .service ul{list-style:none;margin-bottom:16px;}
+  .service li{
+    font-size:14px;color:var(--ink-soft);
+    padding-left:16px;position:relative;margin-bottom:6px;
+  }
+  .service li::before{content:'—';position:absolute;left:0;color:var(--signal-soft);}
+  .service .result{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--amber);
+    border-top:1px solid var(--paper-dim);
+    padding-top:12px;
+  }
+
+  /* ---------- CASE STUDIES ---------- */
+  .filters{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap;}
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    padding:8px 14px;border-radius:20px;border:1px solid var(--line);
+    background:transparent;cursor:pointer;color:var(--ink);
+    transition:all .2s;
+  }
+  .filter-btn.active,.filter-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:920px){.cards{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:620px){.cards{grid-template-columns:1fr;}}
+  @media(max-width:560px){.card .card-body{padding:18px;}.card h4{font-size:15px;}}
+  .card{
+    background:var(--white);border:1px solid var(--paper-dim);border-radius:8px;
+    overflow:hidden;transition:transform .25s, box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,26,36,0.10);}
+  .card.card-clickable{cursor:pointer;}
+  .card .thumb{aspect-ratio:16/10;}
+  .card .card-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+  .card h4{font-size:16px;margin-bottom:10px;font-family:'Fraunces',serif;}
+  .card .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:8px;
+  }
+  .card p.did{font-size:13px;color:var(--ink-soft);margin-bottom:10px;}
+  .card .results{font-size:13px;color:var(--ink-soft);margin-bottom:14px;}
+  .card .results div{margin-bottom:4px;}
+  .card .results b{color:var(--amber);}
+  .card .card-link{
+    margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--signal);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{
+    content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line);opacity:0.3;
+  }
+  .role{position:relative;padding-bottom:44px;}
+  .role:last-child{padding-bottom:0;}
+  .role::before{
+    content:'';position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--signal);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);
+  }
+  .role-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+  @media(max-width:560px){
+    .role-head{flex-direction:column;align-items:flex-start;gap:2px;}
+    .impact-box{padding:12px 14px;gap:10px;}
+  }
+  .role-head h3{font-size:18px;}
+  .role-title{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--signal);}
+  .role-date{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--line);}
+  .role p.overview{color:var(--ink-soft);font-size:14.5px;margin:8px 0 12px;max-width:60ch;}
+  .role ul{list-style:none;margin-bottom:12px;}
+  .role li{font-size:14px;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:5px;}
+  .role li::before{content:'✓';position:absolute;left:0;color:var(--signal);font-size:11px;}
+  .impact-box{
+    background:var(--white);border:1px dashed var(--line);border-radius:6px;
+    padding:14px 16px;display:flex;flex-wrap:wrap;gap:16px;
+  }
+  .impact-box span{font-size:13px;color:var(--ink-soft);}
+
+  /* ---------- TOOLS / TABS ---------- */
+  .tabs{display:flex;gap:8px;margin-bottom:26px;}
+  .tab-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:10px 18px;
+    background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;
+    color:var(--paper);opacity:0.55;
+  }
+  .tab-btn.active{opacity:1;border-color:var(--signal-soft);}
+  .tab-panel{display:none;flex-wrap:wrap;gap:10px;}
+  .tab-panel.active{display:flex;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    border:1px solid rgba(244,242,236,0.25);border-radius:20px;padding:8px 16px;color:var(--paper);
+  }
+
+  /* ---------- GAIN GRID ---------- */
+  .gain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--paper-dim);border-radius:8px;overflow:hidden;}
+  @media(max-width:860px){.gain-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.gain-grid{grid-template-columns:1fr;}}
+  .gain{background:var(--white);padding:26px 22px;}
+  .gain h4{font-family:'Fraunces',serif;font-size:16px;margin-bottom:8px;}
+  .gain p{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- CERTS / TESTIMONIALS ---------- */
+  .cert-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;}
+  .cert-grid .cert{flex:1 1 min(240px, calc(33.333% - 20px));min-width:220px;max-width:360px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;grid-auto-rows:1fr;}
+  .testi{display:flex;}
+  @media(max-width:860px){.cert-grid{justify-content:center;}.cert-grid .cert{flex:1 1 calc(50% - 20px);} .testi-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.cert-grid .cert{flex:1 1 100%;} .testi-grid{grid-template-columns:1fr;}}
+  .cert{background:var(--white);border:1px solid var(--paper-dim);border-radius:8px;padding:18px;text-align:center;}
+  .cert-link{display:block;}
+  .cert .ph{aspect-ratio:4/3;margin-bottom:12px;}
+  .cert p{font-size:13px;font-family:'IBM Plex Mono',monospace;}
+  .testi .ph{aspect-ratio:3/2;}
+
+  /* testimonial text styles */
+  .testimonial-quote{font-style:italic;color:var(--ink-soft);font-size:15px;line-height:1.5;padding:12px 8px;text-align:left;}
+  .testimonial-author{margin-top:10px;font-family:'IBM Plex Mono',monospace;color:var(--signal);font-size:13px}
+
+  /* ---------- CONTACT ---------- */
+  .contact-cta{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  @media(max-width:760px){.contact-cta{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.contact-cta{grid-template-columns:1fr;}}
+  .cc{
+    background:var(--white);border:1px solid var(--paper-dim);border-radius:8px;padding:22px 18px;
+    display:flex;flex-direction:column;gap:10px;transition:border-color .2s, transform .2s;
+  }
+  .cc:hover{border-color:var(--signal);transform:translateY(-3px);}
+  .cc .icon{font-size:20px;}
+  .cc b{font-size:14px;}
+  .cc span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--signal);}
+
+  /* testimonial card styles */
+  .testi-card{background:var(--white);border:1px solid var(--paper-dim);border-radius:8px;padding:14px;display:flex;gap:12px;align-items:flex-start;min-height:120px;box-shadow:0 8px 20px rgba(16,26,36,0.04);height:100%;}
+  .reviewer-pic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--paper-dim);}
+  .reviewer-pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .testimonial-body{flex:1}
+  @media(max-width:720px){.testi-card{flex-direction:row;gap:12px}.testi-grid{grid-template-columns:1fr}}
+
+  footer{background:var(--ink);color:rgba(244,242,236,0.5);padding:32px 0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">ESTHER UMOH</div>
+    <div class="nav-actions">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span class="bar1"></span>
+        <span class="bar2"></span>
+        <span class="bar3"></span>
+      </button>
+      <!-- [ADD LINK] your resume or Notion portfolio -->
+      <a class="nav-cta" href="https://docs.google.com/document/d/1kljT5ZTQ1zYxTZthuxidX-dDa4zQ-mxA/edit?usp=sharing&ouid=100252764368542930285&rtpof=true&sd=true" target="_blank">View Résumé →</a>
+    </div>
+    <div class="nav-links" id="site-nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta mobile-cta" href="https://docs.google.com/document/d/1kljT5ZTQ1zYxTZthuxidX-dDa4zQ-mxA/edit?usp=sharing&ouid=100252764368542930285&rtpof=true&sd=true" target="_blank">View Résumé →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-sub">OPERATIONS · PRODUCT · GROWTH · SYSTEMS DESIGN</div>
+      <h1>Turning early-stage <em>chaos</em> into systems that scale.</h1>
+      <p class="lede">I build the operations, customer experience, and growth systems that help founders stop firefighting—combining hands-on operations, product thinking, and organic growth to streamline processes, improve customer experiences, and support sustainable business growth.</p>
+      <div class="hero-ctas">
+        <!-- [ADD LINK] email or calendly -->
+        <a class="btn btn-primary" href="#contact">Let's work together</a>
+        <!-- [ADD LINK] your Notion case studies page -->
+        <a class="btn btn-ghost" href="#work">See the work ↓</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="diagram-box" id="chaosDiagram">
+        <svg viewBox="0 0 300 300" id="diagramSvg"></svg>
+      </div>
+      <div class="diagram-cap">CHAOS → SYSTEM</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONTACT / STATS / PHOTO ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">01 — At a glance</div>
+    <div class="contact-grid">
+
+      <div class="contact-list">
+        <div class="contact-item">📍 Lagos, Nigeria — open to remote &amp; relocation</div>
+        <!-- [ADD LINK] mailto:you@email.com -->
+        <div class="contact-item">✉️ <a href="https://mail.google.com/mail/?view=cm&fs=1&to=umohqueenesther@gmail.com" target="_blank">Email</a></div>
+        <div class="contact-item">📱 <a href="https://wa.me/2348145758671" target="_blank">WhatsApp</a></div>
+        <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/queenestherumoh" target="_blank">LinkedIn</a></div>
+        <div class="stat-grid">
+          <div class="stat"><b>50K+</b><span>Social audience grown organically</span></div>
+          <div class="stat"><b>98%</b><span>Customer satisfaction score</span></div>
+          <div class="stat"><b>1,000+</b><span>Customers supported globally</span></div>
+          <div class="stat"><b>40%</b><span>Reduction in operational errors</span></div>
+        </div>
+      </div>
+
+      <div class="headshot-frame ph">
+        <img src="portrait%20profile%20pic.png" alt="Portrait of Esther Umoh">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">02 — About</div>
+    <div class="about-grid" style="margin-top:24px;">
+      <div>
+        <h2 style="margin-bottom:18px;font-size:28px;">Hi, I'm Esther.</h2>
+        <p>I'm an operations and systems builder with a track record of turning early-stage chaos into processes that scale. I've grown a social audience from 5K to 50K+ followers in 8 months with zero paid ads, cut operational errors by 40% by designing SOPs from scratch, and maintained a 98% customer satisfaction score supporting 1,000+ customers — all while building the products and processes myself, not just managing them.</p>
+        <p>My background spans e-commerce operations, real estate lead systems, customer success, and product thinking, with a technical foundation in frontend development that lets me work fluidly with both business and engineering teams. I've built businesses from the ground up, not just supported them — which shapes how I approach every system I design.</p>
+      </div>
+      <div class="callout">
+        "I don't just execute tasks — I design the systems that make execution unnecessary to think about. I've been the founder, the operator, and the support role, so I know what actually matters at every stage."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="background:var(--paper-dim);" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">03 — What I help with</div>
+    <div class="section-head"><h2>Services</h2></div>
+    <div class="services">
+      <div class="service">
+        <span class="num">01</span>
+        <h3>Operations &amp; Process Design</h3>
+        <ul>
+          <li>SOP creation and documentation</li>
+          <li>Workflow automation (Make.com, Asana, Notion)</li>
+          <li>Process improvement and error reduction</li>
+        </ul>
+        <div class="result">RESULT: Structured, scalable operations with measurably fewer errors.</div>
+      </div>
+      <div class="service">
+        <span class="num">02</span>
+        <h3>Customer Success &amp; Support Systems</h3>
+        <ul>
+          <li>Multi-channel customer support (email, IG, WhatsApp)</li>
+          <li>CRM and customer journey design</li>
+          <li>Retention and engagement systems</li>
+        </ul>
+        <div class="result">RESULT: Higher satisfaction scores and stronger repeat-customer rates.</div>
+      </div>
+      <div class="service">
+        <span class="num">03</span>
+        <h3>Growth &amp; Content Systems</h3>
+        <ul>
+          <li>Organic social growth strategy</li>
+          <li>Product &amp; lifestyle content creation (Canva, CapCut)</li>
+          <li>Lead engagement and conversion systems</li>
+        </ul>
+        <div class="result">RESULT: Real audience and revenue growth without paid ad spend.</div>
+      </div>
+      <div class="service">
+        <span class="num">04</span>
+        <h3>Product &amp; Founder Support</h3>
+        <ul>
+          <li>Calendar, inbox, and scheduling management</li>
+          <li>Documentation and reporting for leadership</li>
+          <li>Cross-functional coordination, business ↔ technical</li>
+        </ul>
+        <div class="result">RESULT: Founders freed up to focus on strategy, not admin.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section id="work" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">04 — Selected work</div>
+    <div class="section-head"><h2>Case studies</h2></div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-f="all">All case studies</button>
+      <button class="filter-btn" data-f="featured">Featured</button>
+    </div>
+
+    <div class="cards">
+
+      <div class="card" data-cat="featured">
+        <div class="thumb ph"><span><img src="2 noble (1).jpg" alt="SOP screenshot"></span></div>
+        <div class="card-body">
+          <div class="tag">Operations</div>
+          <h4>Noblechi SOP Library</h4>
+          <p class="did">Built end-to-end SOPs for order processing and payment verification. Designed multi-channel customer support workflows.</p>
+          <div class="results">
+            <div>✓ <b>98%</b> customer satisfaction across 1,000+ customers</div>
+            <div>✓ Consistent, repeatable fulfillment process</div>
+          </div>
+          <!-- [ADD LINK] Notion sub-page -->
+          <a class="card-link" href="https://app.notion.com/p/Noblechi-SOP-Library-3ac4fdad3dac80aea29fd9750fb9548b" target="_blank">View case study →</a>
+        </div>
+      </div>
+
+      <div class="card" data-cat="featured">
+        <div class="thumb ph"><span><img src="image.jfif" alt="Asana board / tracker"></span></div>
+        <div class="card-body">
+          <div class="tag">Ops Systems</div>
+          <h4>TeqBox Real Estate Ops System</h4>
+          <p class="did">Built lead engagement and client onboarding systems from scratch. Delivered weekly performance reporting to leadership.</p>
+          <div class="results">
+            <div>✓ <b>40%</b> reduction in operational errors</div>
+            <div>✓ <b>25%</b> improvement in delivery timelines</div>
+          </div>
+          <a class="card-link" href="https://harmonious-minibus-fc8.notion.site/TeqBox-SOP-Library-3ad4fdad3dac80c596fdc6852867029f?pvs=74" target="_blank">View case study →</a>
+        </div>
+      </div>
+
+      <div class="card" data-cat="all">
+        <div class="thumb ph"><span><img src="customer Knowledge base.jfif" alt="Knowledge base"></span></div>
+        <div class="card-body">
+          <div class="tag">Customer Success</div>
+          <h4>Customer Knowledge Base</h4>
+          <p class="did">Documented ordering, checkout, shipping, and troubleshooting guides.</p>
+          <div class="results"><div>✓ Faster resolution time for common customer questions</div></div>
+          <a class="card-link" href="#" target="_blank">View case study →</a>
+        </div>
+      </div>
+
+      <div class="card" data-cat="all">
+        <div class="thumb ph"><span><img src="FAQ.jfif" alt="QA checklist / journey map"></span></div>
+        <div class="card-body">
+          <div class="tag">Enablement</div>
+          <h4>Training &amp; Enablement System</h4>
+          <p class="did">Built new hire onboarding guides and QA checklists.</p>
+          <div class="results"><div>✓ Faster ramp-up time for new team members</div></div>
+          <a class="card-link" href="https://harmonious-minibus-fc8.notion.site/3ac4fdad3dac807c885cf5bc53aa723b?v=d1f4fdad3dac826ba90d08f5cdf459f6" target="_blank">View case study →</a>
+        </div>
+      </div>
+
+      <div class="card" data-cat="featured">
+        <div class="thumb ph"><span>ADD IMAGE<br>product photography</span></div>
+        <div class="card-body">
+          <div class="tag">Founder / E-commerce</div>
+          <h4>Uwana Collections</h4>
+          <p class="did">Founded and ran a self-funded e-commerce brand across 5 countries. Created all product content and visual styling.</p>
+          <div class="results"><div>✓ <b>1,000+</b> units sold across five countries</div></div>
+          <a class="card-link" href="#" target="_blank">View case study →</a>
+        </div>
+      </div>
+
+      <div class="card ph" data-cat="all" style="min-height:280px;">
+        <span>+ Duplicate this card for your<br>next project — swap image,<br>link, and the two result lines</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" style="background:var(--paper-dim);" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">05 — Experience</div>
+    <div class="section-head"><h2>Where I've built</h2></div>
+
+    <div class="timeline">
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Noblechi E-commerce Ventures</h3>
+          <span class="role-date">Oct 2024 — Present</span>
+        </div>
+        <div class="role-title">Customer Success, Growth &amp; Product Operations</div>
+        <p class="overview">Worked directly with the founder on product, customer experience, and operations from an early stage.</p>
+        <ul>
+          <li>Managed 1,000+ global customers, 98% satisfaction</li>
+          <li>Grew audience from 11K to 50K+ followers</li>
+          <li>Reduced inefficiencies by 30% through automation</li>
+        </ul>
+        <div class="impact-box">
+          <span>💫 Drove 5,000+ sales in 6 months</span>
+          <span>💫 Built multi-channel support systems</span>
+          <span>💫 Executed retention campaigns via Omnisend</span>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>TeqBox Properties</h3>
+          <span class="role-date">Aug 2024 — Dec 2025</span>
+        </div>
+        <div class="role-title">Executive Assistant &amp; Operations Coordinator</div>
+        <p class="overview">Collaborated directly with the CEO on real estate project ideas and client experience.</p>
+        <ul>
+          <li>Supported onboarding for 50+ clients</li>
+          <li>Improved delivery timelines by 25% (Asana)</li>
+          <li>Developed SOPs reducing errors by 40%</li>
+        </ul>
+        <div class="impact-box">
+          <span>💫 Built lead engagement systems from scratch</span>
+          <span>💫 Weekly performance reporting to leadership</span>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>FlickWheel</h3>
+          <span class="role-date">Jan 2023 — Dec 2023</span>
+        </div>
+        <div class="role-title">Software Developer (Internship)</div>
+        <p class="overview">Contributed to frontend development and technical workflows for an automotive tech platform.</p>
+        <div class="impact-box">
+          <span>💫 Delivered responsive UI improvements</span>
+          <span>💫 Streamlined component handoff for product iteration</span>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>HNG Tech</h3>
+          <span class="role-date">Aug 2022 — Oct 2022</span>
+        </div>
+        <div class="role-title">Frontend Developer (Internship)</div>
+        <p class="overview">Built responsive web interfaces and collaborated on Node.js-based projects.</p>
+        <div class="impact-box">
+          <span>💫 Created polished responsive page layouts</span>
+          <span>💫 Collaborated across teams to ship production-ready features</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS / SKILLS ============ -->
+<section class="band-dark reveal">
+  <div class="wrap">
+    <div class="eyebrow">06 — Tool stack</div>
+    <div class="tabs" style="margin-top:24px;">
+      <button class="tab-btn active" data-tab="tools">Tools</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="langs">Languages</button>
+    </div>
+    <div class="tab-panel active" id="tools">
+      <span class="pill">Notion</span><span class="pill">Asana</span><span class="pill">Make.com</span>
+      <span class="pill">Shopify</span><span class="pill">Omnisend</span><span class="pill">Canva</span>
+      <span class="pill">CapCut</span><span class="pill">Google Sheets</span><span class="pill">Figma</span>
+    </div>
+    <div class="tab-panel" id="skills">
+      <span class="pill">Process Documentation</span><span class="pill">Customer Success</span>
+      <span class="pill">Workflow Automation</span><span class="pill">Product Operations</span>
+      <span class="pill">Content Creation</span><span class="pill">Lead Management</span>
+      <span class="pill">Cross-functional Coordination</span>
+    </div>
+    <div class="tab-panel" id="langs">
+      <span class="pill">English</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU GAIN ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">07 — Why work with me</div>
+    <div class="section-head"><h2>What you gain</h2></div>
+    <div class="gain-grid">
+      <div class="gain"><h4>Systems That Scale</h4><p>I don't just complete tasks — I design how things get done for long-term efficiency.</p></div>
+      <div class="gain"><h4>Fast, Organic Growth</h4><p>I've grown audiences and sales without burning ad budget, using content and real engagement.</p></div>
+      <div class="gain"><h4>Proven Under Pressure</h4><p>1,000+ customers, 98% satisfaction — I deliver consistency at scale.</p></div>
+      <div class="gain"><h4>Technical Fluency</h4><p>Background in frontend development means I speak both business and tech.</p></div>
+      <div class="gain"><h4>Documentation-First Mindset</h4><p>Every process I build gets written down so it survives beyond me.</p></div>
+      <div class="gain"><h4>Founder-Level Ownership</h4><p>I think like an operator, not a task-taker — because I've built businesses myself.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section style="background:var(--paper-dim);" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">08 — Certifications</div>
+    <div class="section-head"><h2>Credentials</h2></div>
+    <div class="cert-grid">
+      <div class="cert">
+        <a class="cert-link" href="https://coursera.org/share/89267544c5ae27181834406aa1c62f89" target="_blank">
+          <div class="ph"><span><img src="Google PM certificate_page-0001.jpg" alt="Google Project Management"></span></div>
+        </a>
+        <p>Google Project Management Certificate</p>
+      </div>
+      <div class="cert">
+        <a class="cert-link" href="https://coursera.org/share/89267544c5ae27181834406aa1c62f89" target="_blank">
+          <div class="ph"><span><img src="Google PM certificate_page-0001.jpg" alt="Agile Project Management"></span></div>
+        </a>
+        <p>Agile Project Management Certifications</p>
+      </div>
+      <div class="cert">
+        <a class="cert-link" href="https://certifications.asana.com/a7895cf6-3925-479a-9974-f2b60912c4d5#acc.ErAqotcz" target="_blank">
+          <div class="ph"><span><img src="Screenshot (288).png" alt="Asana Workflow Specialist"></span></div>
+        </a>
+        <p>Asana Workflow Specialist Certification</p>
+      </div>
+      <div class="cert">
+        <a class="cert-link" href="ALX certificate.png" target="_blank">
+          <div class="ph"><span><img src="ALX certificate.png" alt="ALX AI Essentials"></span></div>
+        </a>
+        <p>Artificial Intelligence Augmentation Certificate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">09 — Testimonials</div>
+    <div class="section-head"><h2>What people say</h2></div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-card">
+          <div class="reviewer-pic"><img src="reviewer-Chidera-Ogu.svg" alt="Chidera Ogu"></div>
+          <div class="testimonial-body">
+            <blockquote class="testimonial-quote">“Esther rebuilt our customer operations end-to-end, reducing errors by 40% and raising satisfaction to 98%. Her SOPs and automation freed our team to focus on product and drove measurable growth across channels.”</blockquote>
+            <div class="testimonial-author">— Chidera Ogu, Founder &amp; CEO, Noblechi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi">
+        <div class="testi-card">
+          <div class="reviewer-pic"><img src="reviewer-Edima-Jaja.svg" alt="Edima Jaja"></div>
+          <div class="testimonial-body">
+            <blockquote class="testimonial-quote">“Working with Esther transformed our lead-to-onboard process. Delivery timelines improved by 25% and customer satisfaction increased—she thinks like a founder and executes like an operator.”</blockquote>
+            <div class="testimonial-author">— Edima Jaja, Director, TeqBox Properties</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi">
+        <div class="testi-card">
+          <div class="reviewer-pic"><img src="reviewer-Paul-Edward.svg" alt="Paul Edward"></div>
+          <div class="testimonial-body">
+            <blockquote class="testimonial-quote">“Esther’s systems mindset saved us countless hours. Her clear documentation and process design scaled our support across markets while maintaining top-tier quality.”</blockquote>
+            <div class="testimonial-author">— Paul Edward, Founder, FlickWheel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="band-dark reveal">
+  <div class="wrap">
+    <div class="eyebrow">10 — Get in touch</div>
+    <div class="section-head" style="max-width:520px;">
+      <h2 style="color:var(--white);">Let's work together</h2>
+      <p style="color:rgba(244,242,236,0.7);margin-top:10px;font-size:15px;">Open to remote roles and freelance engagements, worldwide.</p>
+    </div>
+    <div class="contact-cta">
+      <!-- [ADD LINK] mailto -->
+      <a class="cc" href="https://mail.google.com/mail/?view=cm&fs=1&to=umohqueenesther@gmail.com" target="_blank"><span class="icon">✉️</span><b>Email</b><span>Send an Email</span></a>
+      <!-- [ADD LINK] Calendly -->
+      <a class="cc" href="#" target="_blank"><span class="icon">📅</span><b>Book a call</b><span>Pick a time</span></a>
+      <!-- [ADD LINK] LinkedIn -->
+      <a class="cc" href="https://www.linkedin.com/in/queenestherumoh" target="_blank"><span class="icon">🔗</span><b>LinkedIn</b><span>Connect</span></a>
+      <!-- [ADD LINK] WhatsApp -->
+      <a class="cc" href="https://wa.me/2348145758671" target="_blank"><span class="icon">💬</span><b>WhatsApp</b><span>Message me</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> Esther Umoh — Built from the ground up.
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.12});
+  reveals.forEach(r=>io.observe(r));
+
+  // filters
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      document.querySelectorAll('.card[data-cat]').forEach(c=>{
+        c.style.display = (f==='all' || c.dataset.cat===f) ? '' : 'none';
+      });
+    });
+  });
+
+  // tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // mobile navigation toggle
+  const nav = document.querySelector('nav');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if(nav && menuToggle && navLinks){
+    menuToggle.addEventListener('click', ()=>{
+      const isOpen = nav.classList.toggle('is-open');
+      navLinks.classList.toggle('is-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link=>{
+      link.addEventListener('click', ()=>{
+        nav.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (event)=>{
+      if(!nav.contains(event.target)){
+        nav.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    window.addEventListener('resize', ()=>{
+      if(window.innerWidth > 720){
+        nav.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // make each card clickable by linking the whole card to its nested case-study URL
+  document.querySelectorAll('.card').forEach(card=>{
+    const link = card.querySelector('.card-link');
+    if(!link) return;
+    card.classList.add('card-clickable');
+    card.addEventListener('click', event=>{
+      if(event.target.closest('a')) return;
+      if(link.target === '_blank'){
+        window.open(link.href, '_blank');
+      } else {
+        window.location.href = link.href;
+      }
+    });
+    card.addEventListener('keydown', event=>{
+      if(event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if(link.target === '_blank'){
+          window.open(link.href, '_blank');
+        } else {
+          window.location.href = link.href;
+        }
+      }
+    });
+  });
+
+  // signature diagram: scattered chaos dots animate into an ordered connected grid
+  (function(){
+    const svg = document.getElementById('diagramSvg');
+    const ns = 'http://www.w3.org/2000/svg';
+    const W = 300, H = 300;
+    const cols = 4, rows = 4;
+    const marginX = 50, marginY = 50;
+    const gapX = (W - marginX*2)/(cols-1), gapY = (H - marginY*2)/(rows-1);
+
+    let targets = [];
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        targets.push({x: marginX + c*gapX, y: marginY + r*gapY});
+      }
+    }
+
+    // draw chaos dots first (random positions)
+    const chaosNodes = targets.map(()=>({
+      x: 20 + Math.random()*(W-40),
+      y: 20 + Math.random()*(H-40)
+    }));
+
+    const circles = [];
+    chaosNodes.forEach((pos,i)=>{
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx',pos.x); c.setAttribute('cy',pos.y); c.setAttribute('r',3.2);
+      c.classList.add('chaos-dot');
+      svg.appendChild(c);
+      circles.push(c);
+    });
+
+    // edges (drawn faint, revealed after animation)
+    const edgePairs = [];
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const idx = r*cols+c;
+        if(c<cols-1) edgePairs.push([idx, idx+1]);
+        if(r<rows-1) edgePairs.push([idx, idx+cols]);
+      }
+    }
+    const edgeEls = edgePairs.map(([a,b])=>{
+      const line = document.createElementNS(ns,'line');
+      line.classList.add('edge');
+      svg.appendChild(line);
+      return {el:line,a,b};
+    });
+
+    function animate(){
+      circles.forEach((c,i)=>{
+        const start = performance.now() + i*40;
+        const from = chaosNodes[i], to = targets[i];
+        function step(now){
+          let t = (now-start)/900;
+          if(t<0){ requestAnimationFrame(step); return; }
+          t = Math.min(t,1);
+          const ease = 1-Math.pow(1-t,3);
+          const x = from.x + (to.x-from.x)*ease;
+          const y = from.y + (to.y-from.y)*ease;
+          c.setAttribute('cx',x); c.setAttribute('cy',y);
+          c.setAttribute('r', 3.2 + ease*1.3);
+          c.style.opacity = 0.45 + ease*0.55;
+          if(t<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      setTimeout(()=>{
+        edgeEls.forEach((e,i)=>{
+          setTimeout(()=>{
+            const p1=targets[e.a], p2=targets[e.b];
+            e.el.setAttribute('x1',p1.x); e.el.setAttribute('y1',p1.y);
+            e.el.setAttribute('x2',p2.x); e.el.setAttribute('y2',p2.y);
+            e.el.style.opacity = 0.55;
+            e.el.style.strokeDasharray = 'none';
+          }, i*22);
+        });
+      }, 950);
+    }
+
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      // trigger when hero is visible
+      const heroObs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ animate(); heroObs.disconnect(); }
+        });
+      },{threshold:0.3});
+      heroObs.observe(document.getElementById('chaosDiagram'));
+    } else {
+      // static ordered grid, no animation
+      targets.forEach((t,i)=>{ circles[i].setAttribute('cx',t.x); circles[i].setAttribute('cy',t.y); circles[i].style.opacity=1; });
+      edgeEls.forEach(e=>{
+        const p1=targets[e.a], p2=targets[e.b];
+        e.el.setAttribute('x1',p1.x); e.el.setAttribute('y1',p1.y);
+        e.el.setAttribute('x2',p2.x); e.el.setAttribute('y2',p2.y);
+        e.el.style.opacity = 0.55; e.el.style.strokeDasharray='none';
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
